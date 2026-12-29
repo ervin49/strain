@@ -1,6 +1,7 @@
 package com.fitnesslab.strain.service;
 
 import com.fitnesslab.strain.model.entity.User;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -17,6 +18,9 @@ import java.util.UUID;
 
 @Service
 public class ImageService {
+    @Value("${app.upload-dir:user-images}")
+    private String uploadDir;
+
     private void validateImage(MultipartFile file){
         if(file.isEmpty()){
             throw new IllegalArgumentException("No file received");
@@ -96,9 +100,7 @@ public class ImageService {
     }
 
     private Path getUploadDir() {
-        return Paths.get("").toAbsolutePath().resolve("user-images")
-                .toAbsolutePath()
-                .normalize();
+        return Paths.get(uploadDir).toAbsolutePath().normalize();
     }
 
     private Path resolveAvatarPath(Path uploadDir, String filename) {

@@ -6,6 +6,8 @@ import 'react-calendar/dist/Calendar.css';
 import '../assets/styles/calendar.css'
 import {useUser, type Workout} from "../components/UserProvider.tsx";
 import {displayTime} from "../constants/time.tsx";
+import {userImageUrl} from "../constants/axios.tsx";
+import defaultAvatar from "../assets/default-profile-picture.png";
 
 export default function ProfilePage() {
     const { user } = useUser();
@@ -45,8 +47,8 @@ export default function ProfilePage() {
                     >
                         <div>
                             <img src={user?.avatarPath ?
-                                `http://localhost:8080/user-images/${user.avatarPath}` :
-                                `/src/assets/default-profile-picture.png`} alt="profile picture"
+                                userImageUrl(user.avatarPath) :
+                                defaultAvatar} alt="profile picture"
                                  width={104}
                                  height={104}
                                  className="rounded-circle"

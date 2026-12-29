@@ -2,7 +2,10 @@ package com.fitnesslab.strain.security;
 
 import com.fitnesslab.strain.service.UserDetailsServiceImpl;
 import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpMethod;
+import org.springframework.http.ResponseCookie;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -22,6 +25,12 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 public class SecurityConfig {
 
+    @Value("${app.cookie.secure:true}")
+    private boolean cookieSecure;
+
+    @Value("${app.cookie.same-site:None}")
+    private String cookieSameSite;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http, AuthTokenFilter filter){
         return http
@@ -37,9 +46,17 @@ public class SecurityConfig {
                 .formLogin(AbstractHttpConfigurer::disable)
                 .logout(logout -> logout
                         .logoutUrl("/logout")
-                        .logoutSuccessHandler((request, response, authentication) ->
-                                response.setStatus(HttpServletResponse.SC_NO_CONTENT))
-                        .deleteCookies("token")
+                        .logoutSuccessHandler((request, response, authentication) -> {
+                            ResponseCookie cookie = ResponseCookie.from("token", "")
+                                    .httpOnly(true)
+                                    .secure(cookieSecure)
+                                    .sameSite(cookieSameSite)
+                                    .path("/")
+                                    .maxAge(0)
+                                    .build();
+                            response.addHeader(HttpHeaders.SET_COOKIE, cookie.toString());
+                            response.setStatus(HttpServletResponse.SC_NO_CONTENT);
+                        })
                         .permitAll())
                 .sessionManagement(config -> config
                         .sessionCreationPolicy(SessionCreationPolicy.STATELESS))

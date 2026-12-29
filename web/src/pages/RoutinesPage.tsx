@@ -4,6 +4,9 @@ import {type Routine, useUser} from "../components/UserProvider.tsx";
 import {isSortable, useSortable} from "@dnd-kit/react/sortable";
 import {DragDropProvider} from "@dnd-kit/react";
 import {api} from "../constants/axios.tsx";
+import dumbbellImg from "../assets/dumbbell.png";
+import routinesIcon from "../assets/sidebar-icons/routines.png";
+import rightArrowImg from "../assets/right-arrow.png";
 import {Link, useNavigate} from "react-router-dom";
 import DeleteRoutineModal from "../components/DeleteRoutineModal.tsx";
 import {TrashIcon} from "lucide-react";
@@ -99,7 +102,7 @@ export default function RoutinesPage() {
                              style={{ width: 642, height: "60vh", backgroundColor: "#111313"}}>
                             <div>
                                 <div className="d-flex justify-content-center">
-                                    <img src="/src/assets/dumbbell.png" alt="dumbbell"/>
+                                    <img src={dumbbellImg} alt="dumbbell"/>
                                 </div>
                                 <h6 className="mt-3 d-flex justify-content-center">Get started</h6>
                                 <p className="text-muted" style={{ fontSize: 14}}>Start by creating a routine!</p>
@@ -127,12 +130,12 @@ export default function RoutinesPage() {
                     >
                         <div className="d-flex">
                             <div className="rounded-4 bg-black d-flex justify-content-center align-items-center" style={{ width: 48, height: 48}}>
-                                <img src="/src/assets/sidebar-icons/routines.png" alt="routine"
+                                <img src={routinesIcon} alt="routine"
                                      width={18} height={22}/>
                             </div>
                             <span className="ms-3" style={{ marginTop: 12}}>New Routine</span>
                         </div>
-                        <img src="/src/assets/right-arrow.png" alt="arrow"
+                        <img src={rightArrowImg} alt="arrow"
                              style={{ marginTop: 12 }}
                              height={26} width={26}
                         />

@@ -1,6 +1,6 @@
 import Sidebar from "../components/Sidebar.tsx";
 import {type ChangeEvent, type SyntheticEvent, useEffect, useState} from "react";
-import {api} from "../constants/axios.tsx";
+import {api, userImageUrl} from "../constants/axios.tsx";
 import defaultAvatar from "../assets/default-profile-picture.png"
 import DeletePageModal from "../components/DeletePageModal.tsx";
 import {Check, X} from "lucide-react";
@@ -18,7 +18,7 @@ export default function SettingsPage() {
     const [successMessage, setSuccessMessage] = useState("");
     const [errorMessage, setErrorMessage] = useState("")
     const [previewUrl, setPreviewUrl] = useState("");
-    const imageSrc = previewUrl ? previewUrl : (avatarPath ? `http://localhost:8080/user-images/${avatarPath}` : defaultAvatar);
+    const imageSrc = previewUrl ? previewUrl : (avatarPath ? userImageUrl(avatarPath) : defaultAvatar);
     const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
     const [isChangePassModalOpen, setIsChangePassModalOpen] = useState(false);
 

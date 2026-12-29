@@ -1,13 +1,30 @@
 import {Link} from "react-router-dom";
 import defaultAvatar from "../assets/default-profile-picture.png"
+import dashboardIcon from "../assets/sidebar-icons/dashboard.png";
+import dashboardActiveIcon from "../assets/sidebar-icons/dashboard-active.png";
+import routinesIcon from "../assets/sidebar-icons/routines.png";
+import routinesActiveIcon from "../assets/sidebar-icons/routines-active.png";
+import profileIcon from "../assets/sidebar-icons/profile.png";
+import profileActiveIcon from "../assets/sidebar-icons/profile-active.png";
+import settingsIcon from "../assets/sidebar-icons/settings.png";
+import settingsActiveIcon from "../assets/sidebar-icons/settings-active.png";
+import strainLogo from "../assets/sidebar-icons/strain-logo.png";
+import {userImageUrl} from "../constants/axios.tsx";
 import {useUser} from "./UserProvider.tsx";
+
+const sidebarIcons: Record<string, { normal: string; active: string }> = {
+    dashboard: {normal: dashboardIcon, active: dashboardActiveIcon},
+    routines: {normal: routinesIcon, active: routinesActiveIcon},
+    profile: {normal: profileIcon, active: profileActiveIcon},
+    settings: {normal: settingsIcon, active: settingsActiveIcon},
+};
 
 function Item({pathName} : {pathName: string}){
     const currentURI: string = window.location.pathname;
     const isActive: boolean = currentURI === `/${pathName.toLowerCase()}`;
-    const path: string = "/src/assets/sidebar-icons/" + pathName.toLowerCase();
+    const icons = sidebarIcons[pathName.toLowerCase()];
 
-    const imageSrc: string = isActive ? `${path}-active.png` : `${path}.png`;
+    const imageSrc: string = isActive ? icons.active : icons.normal;
 
     return (
         <>
@@ -42,7 +59,7 @@ export default function Sidebar() {
                     style={{width: 256, backgroundColor: "#111313"}}
                 >
                     <Link to="/dashboard">
-                        <img src="/src/assets/sidebar-icons/strain-logo.png" alt="strain" width={150}/>
+                        <img src={strainLogo} alt="strain" width={150}/>
                     </Link>
                     <ul className="nav nav-pills flex-column mb-auto gap-2">
                         <Item
@@ -70,7 +87,7 @@ export default function Sidebar() {
                                 width={32}
                                 height={32}
                                 className="rounded-circle me-2"
-                                src={avatarPath ? `http://localhost:8080/user-images/${avatarPath}` : defaultAvatar}
+                                src={avatarPath ? userImageUrl(avatarPath) : defaultAvatar}
                             />
                             <span>{firstName}</span>
                         </a>

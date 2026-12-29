@@ -1,0 +1,12 @@
+.git
+.github
+.gradle
+.idea
+*.iml
+build
+bin
+local.properties
+user-images
+web
+mobile
+README.md

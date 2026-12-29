@@ -16,6 +16,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import jakarta.servlet.http.HttpServletResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
@@ -31,6 +32,12 @@ public class UserController {
     private final JwtUtils jwtUtils;
     private final PasswordEncoder encoder;
     private final ApiDtoMapper dtoMapper;
+
+    @Value("${app.cookie.secure:true}")
+    private boolean cookieSecure;
+
+    @Value("${app.cookie.same-site:None}")
+    private String cookieSameSite;
 
     @GetMapping("/me")
     public ResponseEntity<String> me(Principal principal){
@@ -63,7 +70,8 @@ public class UserController {
             String token = status.getFirst();
             ResponseCookie cookie = ResponseCookie.from("token",token)
                     .httpOnly(true)
-                    .secure(false)
+                    .secure(cookieSecure)
+                    .sameSite(cookieSameSite)
                     .path("/")
                     .maxAge(jwtConfig.getExpiration())
                     .build();
@@ -84,7 +92,8 @@ public class UserController {
 
             ResponseCookie cookie = ResponseCookie.from("token",token)
                     .httpOnly(true)
-                    .secure(false)
+                    .secure(cookieSecure)
+                    .sameSite(cookieSameSite)
                     .path("/")
                     .maxAge(jwtConfig.getExpiration())
                     .build();

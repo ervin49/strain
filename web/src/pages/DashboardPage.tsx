@@ -3,6 +3,12 @@ import {useEffect, useState} from "react";
 import { Link } from "react-router-dom";
 import {useUser, type Workout} from "../components/UserProvider.tsx";
 import {convertMS, displayTime} from "../constants/time.tsx";
+import {userImageUrl} from "../constants/axios.tsx";
+import defaultAvatar from "../assets/default-profile-picture.png";
+import phoneImg from "../assets/phone.png";
+import downloadImg from "../assets/download.png";
+import profileImg from "../assets/profile.png";
+import workoutImg from "../assets/workout.png";
 
 export default function DashboardPage() {
     const { user, loading } = useUser();
@@ -49,20 +55,20 @@ export default function DashboardPage() {
                                         <span style={{ fontSize: 20 }}>, welcome to Strain!</span>
                                         <p style={{ fontSize: 14}} className="mt-2">To take full advantage of Strain complete the following steps:</p>
                                     </div>
-                                    <img src="/src/assets/phone.png" alt="image"
+                                    <img src={phoneImg} alt="image"
                                          className="position-relative mt-4" style={{ left: -12 }}/>
                                 </div>
                                 <div style={{ height: 382, backgroundColor: "#111313"}} className="rounded-4">
                                     <div style={{ height: 144, width: 350 }} className="d-flex align-items-center ps-5 mt-4">
                                         <div style={{ width: 80}}>
-                                            <img src="/src/assets/download.png" alt="download"/>
+                                            <img src={downloadImg} alt="download"/>
                                         </div>
                                         <p className="ms-4 mt-3">Download the Strain mobile app</p>
                                     </div>
                                     <div style={{ height: 1, backgroundColor: "#2C2C2E" }} className="ms-5 me-5"/>
                                     <div style={{ height: 114}} className="d-flex align-items-center ps-5">
                                         <div style={{ width: 80}}>
-                                            <img src="/src/assets/profile.png" alt="profile"/>
+                                            <img src={profileImg} alt="profile"/>
                                         </div>
                                         <div className="pt-4 ms-3">
                                             <p>Log in with the account you just created</p>
@@ -72,7 +78,7 @@ export default function DashboardPage() {
                                     <div style={{ height: 1, backgroundColor: "#2C2C2E" }} className="ms-5 me-5"/>
                                     <div style={{ height: 114}} className="d-flex align-items-center ps-5">
                                         <div style={{ width: 80}}>
-                                            <img src="/src/assets/workout.png" alt="workout"/>
+                                            <img src={workoutImg} alt="workout"/>
                                         </div>
                                         <div className="pt-4 ms-3">
                                             <p>Log your first workout with the Strain App</p>
@@ -91,8 +97,8 @@ export default function DashboardPage() {
                                             style={{ textDecoration: 'none', color: 'white'}}
                                         >
                                         <div className="d-flex mb-3">
-                                            <img src={user.avatarPath ? `http://192.168.1.200:8080/user-images/${user.avatarPath}` :
-                                                '/src/assets/default-profile-picture.png'}
+                                            <img src={user.avatarPath ? userImageUrl(user.avatarPath) :
+                                                defaultAvatar}
                                                  width={48} height={48}
                                             />
                                             <div className="ms-3">
@@ -146,8 +152,8 @@ export default function DashboardPage() {
                             <div className="d-flex justify-content-center">
                                 <img src={
                                          user?.avatarPath ?
-                                             `http://localhost:8080/user-images/${user.avatarPath}` :
-                                             `/src/assets/default-profile-picture.png`
+                                             userImageUrl(user.avatarPath) :
+                                             defaultAvatar
                                      }
                                      alt="profile"
                                      className="rounded-circle"

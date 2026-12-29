@@ -1,6 +1,7 @@
 import {useParams} from "react-router-dom";
 import {useEffect, useState} from "react";
-import {api} from "../constants/axios.tsx";
+import {api, userImageUrl} from "../constants/axios.tsx";
+import defaultAvatar from "../assets/default-profile-picture.png";
 import {useUser, type Exercise, type Workout} from "../components/UserProvider.tsx";
 import Sidebar from "../components/Sidebar.tsx";
 import {convertMS, displayTime} from "../constants/time.tsx";
@@ -44,8 +45,8 @@ export default function WorkoutPage() {
                     <img
                         src={
                             user.avatarPath
-                                ? `http://192.168.1.200:8080/user-images/${user.avatarPath}`
-                                : '/src/assets/default-profile-picture.png'
+                                ? userImageUrl(user.avatarPath)
+                                : defaultAvatar
                         }
                         style={{width: 50, height: 50}}
                         className="rounded-circle"
