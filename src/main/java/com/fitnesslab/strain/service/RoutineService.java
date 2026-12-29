@@ -1,6 +1,8 @@
 package com.fitnesslab.strain.service;
 
 import com.fitnesslab.strain.exception.ResourceNotFoundException;
+import com.fitnesslab.strain.model.entity.Exercise;
+import com.fitnesslab.strain.model.entity.ExerciseSet;
 import com.fitnesslab.strain.model.entity.Routine;
 import com.fitnesslab.strain.model.entity.User;
 import com.fitnesslab.strain.repository.UserRepository;
@@ -9,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -25,6 +28,7 @@ public class RoutineService {
                 .orElseThrow(() -> new ResourceNotFoundException("User not found"));
 
         routine.setUser(user);
+        ensureDefaultSets(routine);
 
         return routineRepository.save(routine);
     }
@@ -51,7 +55,35 @@ public class RoutineService {
             oldRoutine.setSets(routine.getSets());
         }
 
+        ensureDefaultSets(oldRoutine);
         return routineRepository.save(oldRoutine);
+    }
+
+    /**
+     * Every exercise in a routine must have at least one set. If no sets were
+     * supplied for an exercise, add a default first set.
+     */
+    private void ensureDefaultSets(Routine routine) {
+        if (routine.getExercises() == null || routine.getExercises().isEmpty()) {
+            return;
+        }
+
+        List<ExerciseSet> sets = routine.getSets() == null
+                ? new ArrayList<>()
+                : new ArrayList<>(routine.getSets());
+
+        for (Exercise exercise : routine.getExercises()) {
+            boolean hasSet = sets.stream()
+                    .anyMatch(set -> exercise.getId().equals(set.getExerciseId()));
+            if (!hasSet) {
+                sets.add(ExerciseSet.builder()
+                        .setNumber(1)
+                        .exerciseId(exercise.getId())
+                        .build());
+            }
+        }
+
+        routine.setSets(sets);
     }
 
     public Routine getRoutineById(UUID routineId, String email) {

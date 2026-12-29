@@ -14,7 +14,10 @@ export default function NewRoutinePage(){
     const [exerciseSets, setExerciseSets] = useState<ExerciseSet[]>([])
     const {refreshUser} = useUser()
     const navigate = useNavigate()
-    const submittable = selectedExercises.length > 0 && routineTitle.trim() !== "" && exerciseSets.length > 0
+    const exercisesWithoutSets = selectedExercises.filter(
+        (ex) => !exerciseSets.some((set) => set.exerciseId === ex.id)
+    )
+    const submittable = selectedExercises.length > 0 && routineTitle.trim() !== "" && exercisesWithoutSets.length === 0
 
     const fetchExercises = async () => {
         try {
@@ -112,14 +115,9 @@ export default function NewRoutinePage(){
             sets: exerciseSets
         }, null, 2))
         try {
-            const result = await api.post("/routines", {
+            await api.post("/routines", {
                 name: routineTitle,
-                exercises: selectedExercises
-            })
-
-            const routineId = result.data.id
-
-            await api.put(`/routines/${routineId}`, {
+                exercises: selectedExercises,
                 sets: exerciseSets
             })
 
@@ -165,6 +163,11 @@ export default function NewRoutinePage(){
                             className="form-control rounded-3 mt-1"
                             onChange={(e) => setRoutineTitle(e.target.value)}
                         />
+                        {exercisesWithoutSets.length > 0 && (
+                            <div className="text-danger small mt-2">
+                                Every exercise needs at least one set.
+                            </div>
+                        )}
                     </div>
                     {selectedExercises.length === 0 ? (
                         <div
