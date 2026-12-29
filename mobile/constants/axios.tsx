@@ -1,12 +1,13 @@
 import axios from "axios";
 import * as SecureStore from "expo-secure-store";
-import {Platform} from "react-native";
 
-const baseURL = Platform.OS === "ios" ? "http://192.168.1.200:8080" : "http://10.0.2.2:8080";
+// For local development against a backend on your LAN, set:
+// EXPO_PUBLIC_API_URL=http://<your-computer-ip>:8080
+const baseURL = process.env.EXPO_PUBLIC_API_URL ?? "https://strain-production-587d656b.up.railway.app";
 export const api = axios.create({
     baseURL,
     withCredentials: true,
-    timeout: 5000
+    timeout: 15000
 });
 
 api.interceptors.request.use(async (config) => {
