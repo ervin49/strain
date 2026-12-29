@@ -54,6 +54,6 @@ These are integration tests (Rest Assured + Testcontainers), so Docker has to be
 
 ## Deployment
 
-The backend has a `Dockerfile` and can run on Railway or any Docker host. Set the database variables, a strong `JWT_SECRET` and `CORS_ALLOWED_ORIGINS`, and mount a volume for `UPLOAD_DIR`, otherwise profile pictures are lost on redeploy.
+The backend is currently hosted on Railway. It has a `Dockerfile` and can run on Railway or any Docker host. Set the database variables, a strong `JWT_SECRET` and `CORS_ALLOWED_ORIGINS`, and mount a volume for `UPLOAD_DIR`, otherwise profile pictures are lost on redeploy.
 
 The web app deploys to Vercel from the `web/` directory, with `VITE_API_URL` pointing to the backend.
