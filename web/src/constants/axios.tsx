@@ -5,7 +5,7 @@ export const API_BASE_URL: string = (import.meta.env.VITE_API_URL ?? "http://loc
 export const api = axios.create({
     baseURL: API_BASE_URL,
     withCredentials: true,
-    timeout: 5000
+    timeout: 15000
 });
 
 export const userImageUrl = (avatarPath: string): string => `${API_BASE_URL}/user-images/${avatarPath}`;

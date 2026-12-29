@@ -1,18 +1,24 @@
-import { useAuth } from "../AuthContext.tsx";
-import { Navigate} from "react-router-dom";
+import { useUser } from "./UserProvider.tsx";
+import { Navigate } from "react-router-dom";
 import type {JSX} from "react";
-import {api} from "../constants/axios.tsx";
 
 const PrivateRoute = ({children} : {children: JSX.Element}) => {
-    const { authenticated } = useAuth();
+    const { user, loading } = useUser();
 
-    if(!authenticated){
-        api.get("/me").then((response) => {
-                if (response.status === 400) {
-                    return <Navigate to="/login" replace/>
-                }
-            });
+    if (loading) {
+        return (
+            <div className="min-vh-100 d-flex justify-content-center align-items-center bg-black">
+                <div className="spinner-border text-primary" role="status">
+                    <span className="visually-hidden">Loading...</span>
+                </div>
+            </div>
+        );
     }
+
+    if (!user) {
+        return <Navigate to="/login" replace/>
+    }
+
     return children;
 }
 

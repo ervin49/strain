@@ -2,9 +2,11 @@ import {useAuth} from "../AuthContext.tsx";
 import {useNavigate} from "react-router-dom";
 import {useEffect} from "react";
 import {api} from "../constants/axios.tsx";
+import {useUser} from "./UserProvider.tsx";
 
 export const Logout = () => {
     const {logout}  = useAuth();
+    const {setUser} = useUser();
     const navigate = useNavigate();
 
     useEffect(() => {
@@ -15,6 +17,7 @@ export const Logout = () => {
                 console.error(err)
             }finally {
                 logout();
+                setUser(null);
                 navigate("/login", { replace: true })
             }
         }
