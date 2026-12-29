@@ -1,5 +1,5 @@
 import "../../global.css"
-import {NativeTabs} from 'expo-router/unstable-native-tabs';
+import {NativeTabs} from 'expo-router/native-tabs';
 import {useUser} from "@/components/UserProvider";
 import {ActivityIndicator, View} from "react-native";
 

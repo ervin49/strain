@@ -8,7 +8,7 @@ export default function ProfileLayout(){
     const {user} = useUser();
     const firstName = user?.firstName || "";
     return (
-        <Stack>
+        <Stack screenOptions={{headerTintColor: "#008CFF", headerBackVisible: false}}>
             <Stack.Screen name="index"
                           options={{
                               ...createScreenOptions({
@@ -21,12 +21,12 @@ export default function ProfileLayout(){
                                       <Pressable
                                           onPress={() => router.push("/profile/edit")}
                                       >
-                                          <MaterialCommunityIcons name="pencil-outline" size={26} color="white"
+                                          <MaterialCommunityIcons name="pencil-outline" size={26} color="#008CFF"
                                           />
                                       </Pressable>
                                       <Pressable
                                           onPress={() => router.push("/profile/settings")}>
-                                          <MaterialCommunityIcons name="cog-outline" size={26} color="white"/>
+                                          <MaterialCommunityIcons name="cog-outline" size={26} color="#008CFF"/>
                                       </Pressable>
                                   </View>
                               ),
@@ -44,7 +44,7 @@ export default function ProfileLayout(){
                         }
                     }}
                                hitSlop={10}>
-                        <MaterialCommunityIcons name="arrow-left" color="white" size={26}/>
+                        <MaterialCommunityIcons name="arrow-left" color="#008CFF" size={26}/>
                     </Pressable>
                 )
             }}/>
@@ -61,7 +61,7 @@ export default function ProfileLayout(){
                         }
                     }}
                                hitSlop={10}>
-                        <MaterialCommunityIcons name="arrow-left" color="white" size={26}/>
+                        <MaterialCommunityIcons name="arrow-left" color="#008CFF" size={26}/>
                     </Pressable>
                 )
             }}/>
@@ -79,7 +79,7 @@ export default function ProfileLayout(){
                     }}
                                hitSlop={10}
                                >
-                        <MaterialCommunityIcons name="arrow-left" color="white" size={26}/>
+                        <MaterialCommunityIcons name="arrow-left" color="#008CFF" size={26}/>
                     </Pressable>
                 )
             }}/>
@@ -97,7 +97,7 @@ export default function ProfileLayout(){
                     }}
                                hitSlop={10}
                     >
-                        <MaterialCommunityIcons name="arrow-left" color="white" size={26}/>
+                        <MaterialCommunityIcons name="arrow-left" color="#008CFF" size={26}/>
                     </Pressable>
                 )
             }}/>

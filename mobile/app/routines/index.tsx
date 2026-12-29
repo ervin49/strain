@@ -5,7 +5,7 @@ import {MaterialCommunityIcons} from "@expo/vector-icons";
 import {router, Stack, useLocalSearchParams, useNavigation} from "expo-router";
 import {useEffect, useState} from "react";
 import {api} from "@/constants/axios";
-import Modal from "react-native-modal";
+import Modal from "@/components/AppModal";
 import * as Haptics from "expo-haptics"
 import DraggableFlatList from "react-native-draggable-flatlist/src/components/DraggableFlatList";
 import {GestureHandlerRootView} from "react-native-gesture-handler";
@@ -107,7 +107,7 @@ export default function CreateRoutine(){
                             hitSlop={10}
                             className="justify-center items-center">
                             <Text
-                                className="px-4 text-[#0479DA] text-lg"
+                                className="px-4 text-[#008CFF] text-lg"
                             >
                                 Cancel
                             </Text>
@@ -122,8 +122,8 @@ export default function CreateRoutine(){
                             `}
                         >
                             <AppText
-                                className={`px-4 text-[#0479DA] text-lg
-                                ${isChanged ? 'text-[#008CFF]' : 'text-[#EFEFEF]'}
+                                className={`px-4 text-[#008CFF] text-lg
+                                ${isChanged ? 'text-[#008CFF]' : 'text-[#5C5C5E]'}
                                 `}
                             >
                                 Save

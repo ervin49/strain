@@ -16,7 +16,7 @@ export default function RoutinesLayout(){
                 ...createScreenOptions({
                     title: 'Edit Routine'
                 }),
-                headerTintColor: '#fff',
+                headerTintColor: '#008CFF',
                 headerLeft: () => (
                     <Pressable
                         onPress={() => {
@@ -29,7 +29,7 @@ export default function RoutinesLayout(){
                         hitSlop={10}
                         className="justify-center items-center">
                         <Text
-                            className="px-4 text-[#0479DA] text-lg"
+                            className="px-4 text-[#008CFF] text-lg"
                         >
                             Cancel
                         </Text>
@@ -53,7 +53,7 @@ export default function RoutinesLayout(){
                         hitSlop={10}
                         className="justify-center items-center">
                         <Text
-                            className="px-4 text-[#0479DA] text-lg"
+                            className="px-4 text-[#008CFF] text-lg"
                         >
                             Cancel
                         </Text>

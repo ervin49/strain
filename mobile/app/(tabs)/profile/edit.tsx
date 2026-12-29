@@ -11,8 +11,8 @@ import AppTextInput from "@/components/AppTextInput";
 import {useEffect, useState} from "react";
 import {router, Stack} from "expo-router";
 import AppText from "@/components/AppText";
-import {api} from "@/constants/axios";
-import Modal from "react-native-modal"
+import {api, getUserImageUrl} from "@/constants/axios";
+import Modal from "@/components/AppModal"
 import {MaterialCommunityIcons} from "@expo/vector-icons";
 import RNDateTimePicker from "@react-native-community/datetimepicker";
 
@@ -144,8 +144,8 @@ export default function EditProfileScreen(){
                             `}
                         >
                             <AppText
-                                className={`text-[#0479DA] text-lg px-4
-                                ${isFormEdited ? 'text-[#008CFF]' : 'text-[#EFEFEF]'}
+                                className={`text-[#008CFF] text-lg px-4
+                                ${isFormEdited ? 'text-[#008CFF]' : 'text-[#5C5C5E]'}
                                 `}
                             >
                                 Save
@@ -156,7 +156,7 @@ export default function EditProfileScreen(){
                 }}
             />
             <View className="items-center mt-2">
-                <Image source={avatarPath ? {uri: `http://192.168.1.200:8080/user-images/${avatarPath}`} : require(`@/assets/images/default-profile-picture.png`)}
+                <Image source={avatarPath ? {uri: getUserImageUrl(avatarPath)} : require(`@/assets/images/default-profile-picture.png`)}
                        style={{ width: 80, height: 80}}
                        className="rounded-full"
                 />

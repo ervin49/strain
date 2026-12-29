@@ -8,7 +8,7 @@ import {GestureHandlerRootView} from "react-native-gesture-handler";
 import DraggableFlatList from "react-native-draggable-flatlist";
 import {ScaleDecorator} from "react-native-draggable-flatlist";
 import {MaterialCommunityIcons} from "@expo/vector-icons";
-import Modal from "react-native-modal";
+import Modal from "@/components/AppModal";
 import * as Haptics from "expo-haptics";
 import AppTextInput from "@/components/AppTextInput";
 import ReanimatedSwipeable from "react-native-gesture-handler/src/components/ReanimatedSwipeable";
@@ -139,7 +139,7 @@ export default function EditRoutineScreen() {
         >
             <Stack.Screen
                 options={{
-                    headerTintColor: "#000",
+                    headerTintColor: "#008CFF",
                     headerLeft: () => (
                         <Pressable
                             onPress={() => {
@@ -157,7 +157,7 @@ export default function EditRoutineScreen() {
                             className="justify-center items-center"
                         >
                             <Text
-                                className="px-4 text-[#0479DA] text-lg"
+                                className="px-4 text-[#008CFF] text-lg"
                             >
                                 Cancel
                             </Text>
@@ -166,6 +166,7 @@ export default function EditRoutineScreen() {
                     headerRight: () => (
                         <Button
                             title="Save"
+                            color="#008CFF"
                             disabled={!isChanged}
                             onPress={onSave}
                             className={`justify-center items-center`}

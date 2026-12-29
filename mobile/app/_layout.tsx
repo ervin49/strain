@@ -6,7 +6,7 @@ import AppText from "@/components/AppText";
 import { MaterialCommunityIcons } from "@expo/vector-icons";
 import {displayTime} from "@/constants/time";
 import {useState} from "react";
-import Modal from "react-native-modal";
+import Modal from "@/components/AppModal";
 
 export function RootLayoutFunction() {
     const {stopTime, setWorkoutInProgress,workoutInProgress, duration} = useUser()
@@ -20,7 +20,8 @@ export function RootLayoutFunction() {
                     contentStyle: {
                         backgroundColor: "#000"
                     },
-                    headerTintColor: "#000"
+                    headerTintColor: "#008CFF",
+                    headerBackVisible: false
                 }}
             >
                 <Stack.Screen name="index" options={{ headerShown: false }} />
@@ -35,7 +36,7 @@ export function RootLayoutFunction() {
                             align: "center"
                         }),
                         presentation: "fullScreenModal",
-                        headerTintColor: "#fff",
+                        headerTintColor: "#008CFF",
                     }}
                 />
             </Stack>

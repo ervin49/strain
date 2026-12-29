@@ -10,10 +10,11 @@ import {useUser, Workout} from "@/components/UserProvider";
 import {router, useLocalSearchParams} from "expo-router";
 import {useEffect, useState} from "react";
 import AppText from "@/components/AppText";
-import Modal from "react-native-modal";
+import Modal from "@/components/AppModal";
 import {useRefresh} from "@/constants/onRefresh";
 import {displayTime} from "@/constants/time";
 import {MaterialCommunityIcons} from "@expo/vector-icons";
+import {getUserImageUrl} from "@/constants/axios";
 
 export default function ProfileScreen() {
     const {user, loading} = useUser();
@@ -96,7 +97,7 @@ export default function ProfileScreen() {
                                 onPress={() => router.push("/profile/edit")}
                             >
                                 <Image source={ avatarPath ?
-                                    { uri: `http://192.168.1.200:8080/user-images/${avatarPath}`} :
+                                    { uri: getUserImageUrl(avatarPath)} :
                                     require('@/assets/images/default-profile-picture.png')
                                 }
                                        style={{ width: 80, height: 80}}
@@ -130,7 +131,7 @@ export default function ProfileScreen() {
                         <View className="flex-row justify-between">
                             <View className="flex-row">
                                 <Image source={user.avatarPath ?
-                                    {uri: `http://192.168.1.200:8080/user-images/${user.avatarPath}`} :
+                                    {uri: getUserImageUrl(user.avatarPath)} :
                                     require('@/assets/images/default-profile-picture.png')}
                                        style={{ width: 50, height: 50}}
                                        className="rounded-full"

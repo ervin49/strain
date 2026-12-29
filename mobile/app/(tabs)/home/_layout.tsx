@@ -6,7 +6,7 @@ import {MaterialCommunityIcons} from "@expo/vector-icons";
 export default function DashboardLayout(){
     return (
         <Stack
-            screenOptions={{headerTintColor: "black"}}
+            screenOptions={{headerTintColor: "#008CFF", headerBackVisible: false}}
         >
             <Stack.Screen name="index" options={{
                 ...createScreenOptions({
@@ -20,11 +20,11 @@ export default function DashboardLayout(){
                     >
                         <Pressable
                         >
-                            <MaterialCommunityIcons name="magnify" size={26} color="white"/>
+                            <MaterialCommunityIcons name="magnify" size={26} color="#008CFF"/>
                         </Pressable>
                         <Pressable
                         >
-                            <MaterialCommunityIcons name="bell-outline" size={26} color="white"/>
+                            <MaterialCommunityIcons name="bell-outline" size={26} color="#008CFF"/>
                         </Pressable>
                     </View>
                 )
@@ -46,7 +46,7 @@ export default function DashboardLayout(){
                         }}
                         hitSlop={10}
                         className="h-10 w-10 justify-center items-center">
-                        <MaterialCommunityIcons name="arrow-left" color="white" size={26}/>
+                        <MaterialCommunityIcons name="arrow-left" color="#008CFF" size={26}/>
                     </Pressable>
                 ),
             }}/>

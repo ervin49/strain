@@ -1,7 +1,7 @@
 import {ActivityIndicator, FlatList, Image, View} from "react-native";
 import {useLocalSearchParams} from "expo-router";
 import {useEffect, useState} from "react";
-import { api } from "@/constants/axios";
+import { api, getUserImageUrl } from "@/constants/axios";
 import {Exercise, useUser, Workout} from "@/components/UserProvider";
 import AppText from "@/components/AppText";
 import {displayTime} from "@/constants/time";
@@ -44,7 +44,7 @@ export default function WorkoutDetailsScreen() {
                     <View className="p-5">
                         <View className="flex-row">
                             <Image source={user?.avatarPath ?
-                                {uri: `http://192.168.1.200:8080/user-images/${user.avatarPath}`} :
+                                {uri: getUserImageUrl(user.avatarPath)} :
                                 require('@/assets/images/default-profile-picture.png')}
                                    style={{ width: 50, height: 50}}
                                    className="rounded-full"

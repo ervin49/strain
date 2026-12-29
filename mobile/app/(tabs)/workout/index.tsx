@@ -9,7 +9,7 @@ import {useEffect, useState} from "react";
 import {GestureHandlerRootView} from "react-native-gesture-handler";
 import * as Haptics from "expo-haptics"
 import {ScaleDecorator} from "react-native-draggable-flatlist";
-import Modal from "react-native-modal";
+import Modal from "@/components/AppModal";
 import {api} from "@/constants/axios";
 import {useRefresh} from "@/constants/onRefresh";
 

@@ -10,8 +10,8 @@ import AppText from "@/components/AppText";
 import {useRefresh} from "@/constants/onRefresh";
 import {useEffect, useState} from "react";
 import {MaterialCommunityIcons} from "@expo/vector-icons";
-import {api} from "@/constants/axios";
-import Modal from "react-native-modal";
+import {api, getUserImageUrl} from "@/constants/axios";
+import Modal from "@/components/AppModal";
 import {router} from "expo-router";
 import {convertMS, displayTime} from "@/constants/time";
 
@@ -120,7 +120,7 @@ export default function HomeScreen() {
                         <View className="flex-row justify-between">
                             <View className="flex-row">
                                 <Image source={user.avatarPath ?
-                                    {uri: `http://192.168.1.200:8080/user-images/${user.avatarPath}`} :
+                                    {uri: getUserImageUrl(user.avatarPath)} :
                                     require('@/assets/images/default-profile-picture.png')}
                                        style={{ width: 50, height: 50}}
                                        className="rounded-full"

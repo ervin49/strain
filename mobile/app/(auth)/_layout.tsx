@@ -4,12 +4,18 @@ import {MaterialCommunityIcons} from "@expo/vector-icons";
 
 export default function AuthLayout(){
     return (
-        <Stack>
+        <Stack
+            screenOptions={{
+                headerTintColor: "#008CFF",
+                headerTitleStyle: { color: "white" },
+                headerBackVisible: false,
+                headerStyle: { backgroundColor: "black" }
+            }}
+        >
             <Stack.Screen name="index" options={{ headerShown: false}}/>
             <Stack.Screen name="register" options={{
                 headerShown: true,
                 headerTitle: 'Sign up',
-                headerTintColor: "lightgray",
                 headerStyle: {
                     backgroundColor: "black"
                 },
@@ -25,14 +31,13 @@ export default function AuthLayout(){
                     }}
                     hitSlop={10}
                     className="h-10 w-10 justify-center items-center">
-                        <MaterialCommunityIcons name="arrow-left" color="white" size={26}/>
+                        <MaterialCommunityIcons name="arrow-left" color="#008CFF" size={26}/>
                     </Pressable>
                 ),
                 }}/>
             <Stack.Screen name="login" options={{
                 headerShown: true,
                 headerTitle: 'Login',
-                headerTintColor: "lightgray",
                 headerStyle: {
                     backgroundColor: "black"
                 },
@@ -48,14 +53,13 @@ export default function AuthLayout(){
                         }}
                         hitSlop={10}
                         className="h-10 w-10 justify-center items-center">
-                        <MaterialCommunityIcons name="arrow-left" color="white" size={26}/>
+                        <MaterialCommunityIcons name="arrow-left" color="#008CFF" size={26}/>
                     </Pressable>
                 ),
             }}/>
             <Stack.Screen name="change-password" options={{
                 headerShown: true,
                 headerTitle: 'Forgot Password',
-                headerTintColor: "lightgray",
                 headerStyle: {
                     backgroundColor: "black"
                 },
@@ -71,7 +75,7 @@ export default function AuthLayout(){
                         }}
                         hitSlop={10}
                         className="h-10 w-10 justify-center items-center">
-                        <MaterialCommunityIcons name="arrow-left" color="white" size={26}/>
+                        <MaterialCommunityIcons name="arrow-left" color="#008CFF" size={26}/>
                     </Pressable>
                 ),
             }}/>

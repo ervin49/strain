@@ -7,7 +7,7 @@ import {MaterialCommunityIcons} from "@expo/vector-icons";
 
 export default function WorkoutLayout(){
     return (
-        <Stack>
+        <Stack screenOptions={{headerTintColor: "#008CFF", headerBackVisible: false}}>
             <Stack.Screen name="index" options={{
                 ...createScreenOptions({
                     title: "Workout",

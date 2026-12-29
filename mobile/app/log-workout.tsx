@@ -11,7 +11,7 @@ import ReanimatedSwipeable from "react-native-gesture-handler/src/components/Rea
 import AppTextInput from "@/components/AppTextInput";
 import Reanimated, {SharedValue, useAnimatedStyle} from "react-native-reanimated";
 import {GestureHandlerRootView} from "react-native-gesture-handler";
-import Modal from "react-native-modal";
+import Modal from "@/components/AppModal";
 import AppButton from "@/components/AppButton";
 import {ImpactFeedbackStyle} from "expo-haptics/src/Haptics.types";
 import {displayTime} from "@/constants/time";
@@ -230,7 +230,7 @@ export default function LogWorkoutScreen(){
                             className="px-3"
                             onPress={handleFinishWorkout}
                         >
-                            <Text>Finish</Text>
+                            <Text className="text-[#008CFF] text-lg">Finish</Text>
                         </Pressable>
                     ),
                     headerLeft: () => (
@@ -253,7 +253,7 @@ export default function LogWorkoutScreen(){
                             }}
                             hitSlop={10}
                             className="justify-center items-center">
-                            <MaterialCommunityIcons name="chevron-down" size={28}/>
+                            <MaterialCommunityIcons name="chevron-down" size={28} color="#008CFF"/>
                         </Pressable>
                     )
                 }}
